@@ -1,0 +1,4 @@
+emp_code,first_name,last_name,nickname,department,position,vote_group,birth_date,past_winner,can_vote
+1001,สมชาย,ใจดี,ต้น,หน่วยทอด,พนักงานหน่วยทอด,STAFF,1985-03-12,false,true
+1002,วิภาวดี,รักษ์ไทย,ฝน,หน่วยแพ็ค,หัวหน้าหน่วยแพ็ค,STAFF,1990-07-21,false,true
+8001,ประเสริฐ,มั่นคง,เอก,หน่วยบริหาร,ผู้จัดการฝ่ายบุคคล,MGMT,1978-11-02,true,true
