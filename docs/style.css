@@ -1,9 +1,10 @@
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef8);--mute:light-dark(#555b6b,#a7acc0);
---line:light-dark(#dfe2ec,#2a2e44);--soft:light-dark(#f3f5fc,#161a2c);--card:light-dark(#ffffff,#121527);
---pri:light-dark(#1d2bd8,#8f98ff);--on-pri:light-dark(#ffffff,#0d0e18);--pri-soft:light-dark(#e9ebff,#1f2452);
---band:light-dark(#1d2bd8,#1a1f6b);--ok:light-dark(#0a7a4a,#5fd49b);--ok-soft:light-dark(#e5f6ee,#12301f);
---err:light-dark(#b42318,#ff8f85);--err-soft:light-dark(#fdecea,#3a1512);--dis:light-dark(#8b90a0,#6c7186)}
+/* โทนองค์กร: น้ำเงินกรมท่า + ฟ้า บนพื้นขาวอมฟ้า (ใช้โหมดสว่างเสมอ เพื่อให้ทุกเครื่องเห็นเหมือนกัน) */
+:root{color-scheme:light;
+--bg:#f3f7fc;--ink:#14233b;--mute:#52627a;
+--line:#d4dfec;--soft:#e8f0f9;--card:#ffffff;
+--pri:#1b5fae;--on-pri:#ffffff;--pri-soft:#e2edf9;
+--band:#10305f;--sky:#5aaee6;--ok:#0a7a4a;--ok-soft:#e3f5ec;
+--err:#b42318;--err-soft:#fdecea;--dis:#8a96a8}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 "IBM Plex Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
@@ -12,7 +13,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 [hidden]{display:none!important}
 
-.top{background:var(--band);color:#fff;padding:18px max(5vw,16px)}
+.top{background:var(--band);color:#fff;padding:18px max(5vw,16px);border-bottom:4px solid var(--sky)}
 .top h1{font-size:clamp(22px,3.2vw,30px);font-weight:700}
 .top p{margin:2px 0 0;opacity:.9;font-size:15px}
 .top-in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}

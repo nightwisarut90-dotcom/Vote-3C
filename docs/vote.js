@@ -28,7 +28,6 @@
 
   const MSG = {
     not_found: 'ไม่พบข้อมูลที่ตรงกัน กรุณาตรวจสอบรหัสพนักงานและวันเกิดอีกครั้ง หากยังไม่ได้ กรุณาติดต่อฝ่ายบุคคล',
-    locked: 'กรอกข้อมูลผิดหลายครั้ง ระบบล็อกรหัสนี้ไว้ 15 นาที กรุณาลองใหม่ภายหลัง หรือติดต่อฝ่ายบุคคล',
     closed: 'ขณะนี้ปิดรับการโหวตแล้ว ขอบคุณที่ให้ความสนใจ',
     past_winner: 'มีคนที่เลือกไว้เคยได้รับรางวัลแล้ว กรุณาเปลี่ยนคน',
     self: 'ไม่สามารถเลือกตัวเองได้ กรุณาเปลี่ยนคน',
@@ -101,10 +100,9 @@
       go.disabled = true; go.textContent = 'กำลังตรวจสอบ...';
       try {
         const r = await api.ballot(code, birth);
+        if (r && r.reason === 'voted') { vVoted(r); return; }
         if (!r || !r.ok) {
-          err.textContent = r && r.reason === 'voted'
-            ? `คุณ${r.nickname || r.first_name || ''} ได้ส่งคำตอบไปแล้วเมื่อ ${fmtTime(r.voted_at)} ขอบคุณที่ร่วมโหวต`
-            : (MSG[r && r.reason] || MSG.invalid);
+          err.textContent = MSG[r && r.reason] || MSG.invalid;
         } else {
           S.cred = { code, birth }; S.data = r;
           if (r.title) $('title').textContent = r.title;
@@ -195,6 +193,20 @@
       } catch (ex) { console.error(ex); err.textContent = MSG.network; }
       send.disabled = false; send.textContent = 'ส่งคำตอบ';
     };
+  }
+
+  // เข้ามาใหม่หลังจากโหวตไปแล้ว
+  function vVoted(r) {
+    const name = r.nickname || r.first_name || '';
+    S.form = {};
+    window.scrollTo(0, 0);
+    app.innerHTML = `<div class="scr done">
+      <div class="tick"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>คุณโหวตเรียบร้อยแล้ว</h2>
+      <p class="lead">${name ? `คุณ${esc(name)} ` : ''}ได้ส่งคำตอบไปแล้ว${r.voted_at ? `เมื่อ ${esc(fmtTime(r.voted_at))}` : ''}<br>
+        โหวตได้คนละ 1 ครั้ง จึงไม่สามารถโหวตซ้ำหรือแก้ไขได้ ขอบคุณที่ร่วมโหวตครับ</p>
+      <button class="btn2" id="bk">กลับหน้าแรก</button></div>`;
+    $('bk').onclick = () => { reset(); render(); };
   }
 
   function vDone() {
