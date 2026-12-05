@@ -53,7 +53,11 @@
   function stepper(i) {
     const n = total();
     const labels = ['ยืนยันตัวตน', ...(S.data ? S.data.categories.map(c => 'เลือก ' + c.code) : ['เลือก C1','เลือก C2','เลือก C3']), 'ตรวจทานคำตอบ'];
-    return `<div class="steps" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${labels.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+    // หลังยืนยันตัวตนผ่าน: แสดงคำทักทายเหนือแถบความคืบหน้า
+    const me = S.data && S.data.me;
+    const hi = me && i > 0 ? `<div class="hello"><span class="hello-av" aria-hidden="true">${esc((me.first_name || '?').slice(0, 1))}</span>
+      <div><b>สวัสดี คุณ${esc(me.first_name)}</b><small>รหัสพนักงาน ${esc(me.code)} · ขอบคุณที่มาร่วมโหวต</small></div></div>` : '';
+    return `${hi}<div class="steps" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${labels.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="steplbl">ขั้นที่ ${i + 1} จาก ${n} · ${labels[i]}</div>`;
   }
 
@@ -216,7 +220,7 @@
     app.innerHTML = `<div class="scr done">
       <div class="tick"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>ส่งคำตอบเรียบร้อย</h2>
-      <p class="lead">ขอบคุณคุณ${esc(me.nickname || me.first_name)} ที่ร่วมโหวต${esc(S.data.title ? ' ' + S.data.title : '')}<br>ปิดหน้านี้ได้เลย</p></div>`;
+      <p class="lead">ขอบคุณ คุณ${esc(me.nickname || me.first_name)} ที่ร่วมโหวต${esc(S.data.title ? ' ' + S.data.title : '')}<br>ปิดหน้านี้ได้เลย</p></div>`;
     S.cred = null;
   }
 
