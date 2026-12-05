@@ -4,7 +4,7 @@
 // - SUPABASE_ANON_KEY : anon public key (หรือ publishable key) ใส่ในหน้าเว็บได้ ปลอดภัย
 // ห้ามใส่ service_role key / secret key ที่นี่เด็ดขาด
 window.APP_CONFIG = {
-  SUPABASE_URL: 'https://supabase.com/dashboard/project/izopwcayzhojqrwpgvul/settings/api-keys',
+  SUPABASE_URL: 'https://izopwcayzhojqrwpgvul.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_hMHNrpBk-55ia7UvR54F0A_dO2sOL0r',
 
   // รหัสพนักงานเป็นตัวเลขล้วนหรือไม่ (true = มือถือจะขึ้นแป้นตัวเลข)
