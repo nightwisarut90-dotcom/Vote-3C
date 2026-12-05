@@ -214,6 +214,27 @@ body{background:var(--tint)}
 body.pg-vote,body.pg-admin{background:var(--tint) linear-gradient(var(--navy),var(--navy)) no-repeat top/100% 200px}
 /* หน้าโหวต: เนื้อหาอยู่ในการ์ดขาวที่ลอยทับแถบ */
 .pg-vote .narrow{width:calc(100% - 24px);background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(18,48,95,.12);margin:20px auto 48px;padding:28px 24px 24px}
+/* หน้าโหวต: หัวข้ออยู่กึ่งกลางเหนือการ์ด โลโก้วงกลมใหญ่ */
+/* พื้นหลังแบบหน้าโหวตยอดนิยม: แถบไล่สีน้ำเงิน + แสงฟุ้ง + ลายจุด + ขอบล่างโค้ง */
+body.pg-vote{position:relative;background:var(--tint)}
+body.pg-vote::before,body.pg-vote::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:330px;pointer-events:none}
+body.pg-vote::before{border-radius:0 0 50% 50%/0 0 56px 56px;
+  background:radial-gradient(520px 260px at 12% 10%,rgba(90,174,230,.45),transparent 70%),
+    radial-gradient(460px 240px at 90% 30%,rgba(99,102,241,.35),transparent 70%),
+    linear-gradient(160deg,#0c2348 0%,#143a77 55%,#1d56b0 100%)}
+body.pg-vote::after{background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/20px 20px;
+  -webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
+.pg-vote .top{background:transparent;border-bottom:0;padding:36px 16px 0}
+.pg-vote .top-in{justify-content:center}
+.pg-vote .brand{flex-direction:column;text-align:center;gap:14px}
+.pg-vote .logo{position:relative;width:88px;height:88px;border-radius:50%;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#7cc4f2,#2f7fd0);border:0;
+  box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 0 12px rgba(255,255,255,.05),0 10px 30px rgba(90,174,230,.45)}
+.pg-vote .top h1{font-size:22px;font-weight:700;max-width:620px}
+.pg-vote .top h1 span{display:inline-block}
+.pg-vote .top p{font-size:14px;margin-top:4px;color:rgba(255,255,255,.75);letter-spacing:.01em}
+.pg-vote .narrow{position:relative;margin-top:26px}
+.pg-vote .narrow::before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--sky),var(--pri),#6366f1)}
 .steps i.on{background:linear-gradient(90deg,var(--pri),var(--sky))}
 .btn{background:linear-gradient(135deg,var(--pri),#2a6ae8)}
 .btn:hover:not(:disabled){background:var(--pri-h)}
@@ -252,7 +273,12 @@ tbody tr:hover td{background:#f7faff}
 @media(max-width:640px){
 .wrap{padding:20px 16px 48px}
 .adh::before{top:-20px}
-.pg-vote .narrow{padding:22px 18px 20px;margin-top:12px}
+.pg-vote .narrow{padding:22px 18px 20px;margin-top:16px}
+.pg-vote .top{padding-top:26px}
+.pg-vote .logo{width:72px;height:72px;font-size:38px}
+.pg-vote .top h1{font-size:18px}
+body.pg-vote::before,body.pg-vote::after{height:300px}
+body.pg-vote::before{border-radius:0 0 50% 50%/0 0 32px 32px}
 .search{max-width:none}
 .stack thead{display:none}
 .stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}

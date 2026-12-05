@@ -58,7 +58,7 @@
   }
 
   function render() {
-    $('who').textContent = S.data ? `สวัสดี คุณ${S.data.me.nickname || S.data.me.first_name}` : 'โหวตพนักงานดีเด่น';
+    $('who').textContent = cfg.COMPANY_NAME || (S.data ? `สวัสดี คุณ${S.data.me.nickname || S.data.me.first_name}` : 'โหวตพนักงานดีเด่น');
     window.scrollTo(0, 0);
     if (S.step === 0) return vVerify();
     if (S.step <= nCat()) return vCat(S.step - 1);
@@ -107,7 +107,7 @@
           err.textContent = MSG[r && r.reason] || MSG.invalid;
         } else {
           S.cred = { code, birth }; S.data = r;
-          if (r.title) $('title').textContent = r.title;
+          if (r.title && !cfg.VOTE_HEADER) $('title').textContent = r.title;
           S.picks = r.categories.map(() => null); S.reasons = r.categories.map(() => '');
           S.step = 1; render(); return;
         }
@@ -224,7 +224,9 @@
   (async () => {
     try {
       const info = await api.info();
-      if (info && info.title) { $('title').textContent = info.title; document.title = 'โหวต' + info.title; }
+      if (cfg.VOTE_HEADER) { const parts = cfg.VOTE_HEADER.split('|').map(s => s.trim());
+        $('title').innerHTML = parts.map(s => `<span>${esc(s)}</span>`).join(' '); document.title = parts.join(' '); }
+      else if (info && info.title) { $('title').textContent = info.title; document.title = 'โหวต' + info.title; }
       if (info && info.is_open === false) { app.innerHTML = `<div class="scr done"><h2>ปิดรับการโหวตแล้ว</h2><p class="lead">ขอบคุณที่ให้ความสนใจ</p></div>`; return; }
     } catch (ex) { console.error(ex); }
     render();
