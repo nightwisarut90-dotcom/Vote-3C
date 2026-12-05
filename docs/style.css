@@ -216,15 +216,23 @@ body.pg-vote,body.pg-admin{background:var(--tint) linear-gradient(var(--navy),va
 .pg-vote .narrow{width:calc(100% - 24px);background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(18,48,95,.12);margin:20px auto 48px;padding:28px 24px 24px}
 /* หน้าโหวต: หัวข้ออยู่กึ่งกลางเหนือการ์ด โลโก้วงกลมใหญ่ */
 /* พื้นหลังแบบหน้าโหวตยอดนิยม: แถบไล่สีน้ำเงิน + แสงฟุ้ง + ลายจุด + ขอบล่างโค้ง */
-body.pg-vote{position:relative;background:var(--tint)}
-body.pg-vote::before,body.pg-vote::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:330px;pointer-events:none}
-body.pg-vote::before{border-radius:0 0 50% 50%/0 0 56px 56px;
+body.pg-vote,body.pg-admin{position:relative;background:var(--tint)}
+body.pg-vote::before,body.pg-vote::after,body.pg-admin::before,body.pg-admin::after{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:330px;pointer-events:none}
+body.pg-admin::before,body.pg-admin::after{height:var(--hero,300px)}
+body.pg-vote::before,body.pg-admin::before{border-radius:0 0 50% 50%/0 0 56px 56px;
   background:radial-gradient(520px 260px at 12% 10%,rgba(90,174,230,.45),transparent 70%),
     radial-gradient(460px 240px at 90% 30%,rgba(99,102,241,.35),transparent 70%),
     linear-gradient(160deg,#0c2348 0%,#143a77 55%,#1d56b0 100%)}
-body.pg-vote::after{background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/20px 20px;
+body.pg-vote::after,body.pg-admin::after{background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px) 0 0/20px 20px;
   -webkit-mask:linear-gradient(#000,transparent 85%);mask:linear-gradient(#000,transparent 85%)}
 .pg-vote .top{background:transparent;border-bottom:0;padding:36px 16px 0}
+/* หน้าแอดมิน: ใช้พื้นหลังเดียวกับหน้าโหวต (ความสูงตั้งจาก admin.js ให้แถบยืดลงใต้การ์ดตัวเลข) */
+.pg-admin .top{background:transparent;border-bottom:1px solid rgba(255,255,255,.1)}
+.pg-admin .logo{width:46px;height:46px;border-radius:50%;font-size:22px;font-weight:800;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#7cc4f2,#2f7fd0);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 6px 18px rgba(90,174,230,.45)}
+.pg-admin .top h1{font-weight:700}
+.pg-admin .adh::before{content:none}
+.pg-admin .login{margin-top:56px}
 .pg-vote .top-in{justify-content:center}
 .pg-vote .brand{flex-direction:column;text-align:center;gap:14px}
 .pg-vote .logo{position:relative;width:88px;height:88px;border-radius:50%;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.04em;
@@ -278,7 +286,7 @@ tbody tr:hover td{background:#f7faff}
 .pg-vote .logo{width:72px;height:72px;font-size:38px}
 .pg-vote .top h1{font-size:18px}
 body.pg-vote::before,body.pg-vote::after{height:300px}
-body.pg-vote::before{border-radius:0 0 50% 50%/0 0 32px 32px}
+body.pg-vote::before,body.pg-admin::before{border-radius:0 0 50% 50%/0 0 32px 32px}
 .search{max-width:none}
 .stack thead{display:none}
 .stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line)}
