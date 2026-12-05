@@ -86,7 +86,9 @@
       <div id="err" class="err" role="alert"></div>
       <button class="btn" id="go" type="submit">ยืนยันตัวตน</button>
       <p class="small">ข้อมูลนี้ใช้เพื่อยืนยันตัวตนเท่านั้น โหวตได้คนละ 1 ครั้ง และฝ่ายบุคคลจะเห็นว่าคุณเลือกใคร เพื่อใช้ประกอบการพิจารณารางวัล</p>
-    </form>`;
+    </form>
+    <div class="adm-entry"><span>สำหรับฝ่ายบุคคล / ผู้ดูแลระบบ</span>
+      <a class="btn-sm" href="admin.html${DEMO ? '?demo' : ''}">เข้าสู่ระบบแอดมิน</a></div>`;
     $('fv').onsubmit = async e => {
       e.preventDefault();
       const code = $('code').value.trim(), d = +$('dd').value, m = +$('mm').value, y = +$('yy').value;

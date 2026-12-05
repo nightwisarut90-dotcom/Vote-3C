@@ -54,16 +54,15 @@
     app.innerHTML = `<form class="login" id="fl" novalidate><h2>เข้าสู่ระบบแอดมิน</h2>
       <p class="lead">สำหรับฝ่ายบุคคลและผู้ดูแลระบบเท่านั้น</p>
       ${DEMO ? '<p class="small">โหมดทดลอง: กดเข้าสู่ระบบได้เลย ไม่ต้องกรอก</p>' : `
-      <label for="em">อีเมล</label><input id="em" type="email" autocomplete="username">
-      <label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password">`}
+      <label for="pw">รหัสผ่านแอดมิน</label><input id="pw" type="password" autocomplete="current-password" autofocus>`}
       <div class="err" id="err" role="alert">${esc(msg || '')}</div>
       <button class="btn" id="go" type="submit">เข้าสู่ระบบ</button></form>`;
     $('fl').onsubmit = async e => {
       e.preventDefault();
       const go = $('go'), err = $('err');
       go.disabled = true; go.textContent = 'กำลังเข้าสู่ระบบ...'; err.textContent = '';
-      try { await api.login(DEMO ? '' : $('em').value.trim(), DEMO ? '' : $('pw').value); await start(); }
-      catch (ex) { console.error(ex); err.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'; go.disabled = false; go.textContent = 'เข้าสู่ระบบ'; }
+      try { await api.login(DEMO ? '' : (cfg.ADMIN_EMAIL || ''), DEMO ? '' : $('pw').value); await start(); }
+      catch (ex) { console.error(ex); err.textContent = 'รหัสผ่านไม่ถูกต้อง'; go.disabled = false; go.textContent = 'เข้าสู่ระบบ'; }
     };
   }
 
