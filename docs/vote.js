@@ -124,7 +124,6 @@
   function personBtn(p) {
     let why = '';
     if (p.past_winner) why = 'เคยได้รับรางวัลแล้ว ไม่สามารถเลือกได้';
-    else if (p.code === S.data.me.code) why = 'ไม่สามารถเลือกตัวเองได้';
     return `<li><button type="button" data-id="${esc(p.code)}" ${why ? 'disabled aria-disabled="true"' : ''}>
       <span class="av">${ini(p)}</span>
       <span><span class="who">${esc(nameNick(p))}</span><span class="sub">${esc(sub(p))}</span>${why ? `<span class="why">${why}</span>` : ''}</span>
