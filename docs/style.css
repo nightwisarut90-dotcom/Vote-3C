@@ -277,6 +277,23 @@ body.pg-vote::after,body.pg-admin::after{background:radial-gradient(rgba(255,255
 .gtabs{background:#dde6f3}
 .cb{background:var(--navy);color:#fff}
 .bd-h .cb{background:var(--navy)}
+/* สีประจำ 3C บนหน้าโหวต: C1 Credible น้ำเงิน · C2 Creative เหลือง · C3 Care เขียว */
+.t1{--c:#25306b;--c-ink:#25306b;--c-soft:#eef0fa;--c-line:#c9cdea;--c-on:#fff}
+.t2{--c:#f0ad1f;--c-ink:#9a6a00;--c-soft:#fff8e8;--c-line:#f6dc9f;--c-on:#3a2900}
+.t3{--c:#208444;--c-ink:#1b7039;--c-soft:#ecf7f0;--c-line:#b9dfc6;--c-on:#fff}
+.cc[class*=" t"]{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c-soft),#fff);border:1.5px solid var(--c-line);padding-left:20px;box-shadow:0 6px 18px -10px var(--c)}
+.cc[class*=" t"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.cc[class*=" t"] .cb{background:var(--c);color:var(--c-on);box-shadow:0 4px 10px -3px var(--c)}
+.cc[class*=" t"] h2{color:var(--c-ink)}
+/* หน้าตรวจทานคำตอบ */
+.rv[class*=" t"]{border-left:5px solid var(--c);border-radius:6px var(--r) var(--r) 6px}
+.rv[class*=" t"] .rv-h b{color:var(--c-ink)}
+/* หน้าผลโหวตแอดมิน */
+.bd[class*=" t"]{border-top:5px solid var(--c)}
+.bd[class*=" t"] .bd-h .cb{background:var(--c);color:var(--c-on)}
+.bd[class*=" t"] .lead-box{background:linear-gradient(135deg,var(--c-soft),#fff);border-left-color:var(--c)}
+.bd[class*=" t"] .lead-box small{color:var(--c-ink)}
+.bd[class*=" t"] .bar i{background:var(--c)}
 .bd{border-color:#e3eaf4}
 .lead-box{background:linear-gradient(135deg,var(--pri-soft),#f3f8ff);border-left:3px solid var(--sky);border-radius:4px 10px 10px 4px}
 th{background:#f3f7fc}

@@ -136,7 +136,7 @@
     const last = i === nCat() - 1;
     const next = S.edit ? 'บันทึก แล้วกลับไปตรวจทาน' : (last ? 'ยืนยัน แล้วไปตรวจทาน' : `ยืนยัน แล้วไป ${esc(S.data.categories[i + 1].code)}`);
     app.innerHTML = `<div class="scr">${stepper(i + 1)}
-      <div class="cc"><div class="cb">${esc(c.code)}</div><div><h2>${esc(c.title)}</h2>${c.subtitle ? `<p class="th">${esc(c.subtitle)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}</div></div>
+      <div class="cc t${i % 3 + 1}"><div class="cb">${esc(c.code)}</div><div><h2>${esc(c.title)}</h2>${c.subtitle ? `<p class="th">${esc(c.subtitle)}</p>` : ''}${c.description ? `<p>${esc(c.description)}</p>` : ''}</div></div>
       ${pk ? `<label>คนที่คุณเลือก</label>
         <div class="pick"><span class="av">${ini(pk)}</span><div><span class="who">${esc(nameNick(pk))}</span><span class="sub">${esc(sub(pk))}</span></div>
         <button type="button" class="link" id="chg">เปลี่ยน</button></div>
@@ -180,7 +180,7 @@
   function vReview() {
     app.innerHTML = `<div class="scr">${stepper(nCat() + 1)}
       <h2>ตรวจทานคำตอบ</h2><p class="lead">ตรวจสอบให้ถูกต้องก่อนส่ง เมื่อส่งแล้วจะแก้ไขไม่ได้</p>
-      ${S.data.categories.map((c, i) => { const p = byCode(S.picks[i]); return `<div class="rv"><div class="rv-h"><b>${esc(c.code)} · ${esc(c.subtitle || c.title)}</b><button class="link" data-e="${i}">แก้ไข</button></div>
+      ${S.data.categories.map((c, i) => { const p = byCode(S.picks[i]); return `<div class="rv t${i % 3 + 1}"><div class="rv-h"><b>${esc(c.code)} · ${esc(c.subtitle || c.title)}</b><button class="link" data-e="${i}">แก้ไข</button></div>
         <div class="who">${esc(nameNick(p))}</div><p>${esc(S.reasons[i].trim())}</p></div>`; }).join('')}
       <div id="err" class="err" role="alert"></div>
       <button class="btn" id="send">ส่งคำตอบ</button>

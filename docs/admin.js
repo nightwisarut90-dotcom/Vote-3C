@@ -129,7 +129,7 @@
     const voted = voters.length, miss = cur.miss;
     const last = D.votes.length ? fmt(D.votes.reduce((a, v) => v.created_at > a ? v.created_at : a, D.votes[0].created_at)) : '-';
 
-    const boards = D.categories.map(c => {
+    const boards = D.categories.map((c, ci) => {
       const g = {};
       votes.filter(v => v.category_code === c.code).forEach(v => (g[v.candidate_code] ??= []).push(v));
       const rows = Object.entries(g).sort((a, b) => b[1].length - a[1].length || P(a[0]).first_name.localeCompare(P(b[0]).first_name, 'th'));
@@ -139,7 +139,7 @@
           <div>${top.map(r => esc(nm(P(r[0])))).join('<br>')}</div><span>${max} คะแนน จาก ${voted} เสียง</span></div>`
         : '<p class="hint">ยังไม่มีคะแนน</p>';
       let rank = 0, prev = -1;
-      return `<div class="bd"><div class="bd-h"><div class="cb">${esc(c.code)}</div><div><h3>${esc(c.title)}</h3><p>${esc(c.subtitle)}</p></div></div>${lead}
+      return `<div class="bd t${ci % 3 + 1}"><div class="bd-h"><div class="cb">${esc(c.code)}</div><div><h3>${esc(c.title)}</h3><p>${esc(c.subtitle)}</p></div></div>${lead}
         ${rows.map(([id, vs], k) => { if (vs.length !== prev) { rank = k + 1; prev = vs.length; } const p = P(id), key = c.code + '|' + id;
           return `<details class="row" data-k="${esc(key)}" ${openRows.has(key) ? 'open' : ''}><summary><span class="rk">${rank}</span>
             <span class="nm">${esc(nm(p))}<small>${esc(sub(p))}</small><span class="bar"><i style="width:${vs.length / max * 100}%"></i></span></span>
